@@ -1,0 +1,1 @@
+import{readdirSync,readFileSync,writeFileSync,mkdirSync}from'node:fs';mkdirSync('/output',{recursive:true});for(let f of readdirSync('/input'))if(f.endsWith('.in')){let s=readFileSync(`/input/${f}`,'utf8');writeFileSync(`/output/${f.slice(0,-3)}.out`,s.split('\n').map(l=>{let a=[...l];for(let i=0;i<a.length-1;i+=2)[a[i],a[i+1]]=[a[i+1],a[i]];return a.join('')}).join('\n'))}
